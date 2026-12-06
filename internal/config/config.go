@@ -53,10 +53,9 @@ type Namespace struct {
 }
 
 type Registry struct {
-	Endpoints          []Endpoint `json:"endpoints"`
-	SharedOrganization string     `json:"sharedOrganization"`
-	SharedReaderTeam   string     `json:"sharedReaderTeam"`
-	PublisherTeam      string     `json:"publisherTeam"`
+	Endpoints        []Endpoint `json:"endpoints"`
+	SharedReaderTeam string     `json:"sharedReaderTeam"`
+	PublisherTeam    string     `json:"publisherTeam"`
 }
 
 type Endpoint struct {
@@ -155,16 +154,10 @@ func (c Config) validateRegistry() error {
 	if len(c.Registry.Endpoints) == 0 {
 		return errors.New("At least one registry endpoint is required")
 	}
-	if err := validateRequiredString("registry.sharedOrganization", c.Registry.SharedOrganization); err != nil {
-		return err
-	}
 	if err := validateRequiredString("registry.sharedReaderTeam", c.Registry.SharedReaderTeam); err != nil {
 		return err
 	}
 	if err := validateRequiredString("registry.publisherTeam", c.Registry.PublisherTeam); err != nil {
-		return err
-	}
-	if err := validateSharedOrganization(c.Registry.SharedOrganization); err != nil {
 		return err
 	}
 	if err := validateTeamName("sharedReaderTeam", c.Registry.SharedReaderTeam); err != nil {
@@ -195,19 +188,6 @@ func validateQualifiedName(field, value string) error {
 
 	if problems := validation.IsQualifiedName(value); len(problems) > 0 {
 		return fmt.Errorf("%s is invalid: %s", field, strings.Join(problems, "; "))
-	}
-
-	return nil
-}
-
-func validateSharedOrganization(name string) error {
-	if name != strings.ToLower(name) ||
-		len(name) > 40 ||
-		len(validation.IsDNS1123Label(name)) > 0 {
-		return fmt.Errorf(
-			"registry.sharedOrganization %q must be a lowercase Forgejo organization name of at most 40 characters",
-			name,
-		)
 	}
 
 	return nil

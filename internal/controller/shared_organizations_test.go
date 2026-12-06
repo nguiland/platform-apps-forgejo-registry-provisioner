@@ -12,7 +12,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 )
 
-func TestSharedOrganizations_ConfiguredOrgAndOptedInTenantExist_ReturnBoth(t *testing.T) {
+func TestSharedOrganizations_OptedInTenantNamespacesExist_ReturnOrganizations(t *testing.T) {
 	scheme := runtime.NewScheme()
 	if err := corev1.AddToScheme(scheme); err != nil {
 		t.Fatal(err)
@@ -20,6 +20,10 @@ func TestSharedOrganizations_ConfiguredOrgAndOptedInTenantExist_ReturnBoth(t *te
 	kubeClient := fake.NewClientBuilder().WithScheme(scheme).WithObjects(
 		&corev1.Namespace{ObjectMeta: metav1.ObjectMeta{
 			Name: "java", Labels: map[string]string{"tenant": "engineering"},
+			Annotations: map[string]string{sharedOrganizationAnnotation: "true"},
+		}},
+		&corev1.Namespace{ObjectMeta: metav1.ObjectMeta{
+			Name: "platform", Labels: map[string]string{"tenant": "platform"},
 			Annotations: map[string]string{sharedOrganizationAnnotation: "true"},
 		}},
 		&corev1.Namespace{ObjectMeta: metav1.ObjectMeta{
@@ -34,7 +38,6 @@ func TestSharedOrganizations_ConfiguredOrgAndOptedInTenantExist_ReturnBoth(t *te
 		APIReader: kubeClient,
 		Config: config.Config{
 			NamespaceConfig: config.Namespace{TenantKey: "tenant"},
-			Registry:        config.Registry{SharedOrganization: "platform"},
 		},
 	}
 
@@ -63,7 +66,6 @@ func TestSharedOrganizations_AnnotationIsInvalid_ReturnError(t *testing.T) {
 		APIReader: kubeClient,
 		Config: config.Config{
 			NamespaceConfig: config.Namespace{TenantKey: "tenant"},
-			Registry:        config.Registry{SharedOrganization: "platform"},
 		},
 	}
 

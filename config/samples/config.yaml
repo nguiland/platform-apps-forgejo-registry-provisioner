@@ -14,6 +14,5 @@ registry:
       url: https://forgejo.example.com
     - id: internal
       url: http://forgejo-http.local:3000
-  sharedOrganization: platform
   sharedReaderTeam: package-readers
   publisherTeam: package-publishers

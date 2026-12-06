@@ -56,9 +56,8 @@ func validConfig() Config {
 					URL: "http://forgejo-http.local:3000",
 				},
 			},
-			SharedOrganization: "nguiland",
-			SharedReaderTeam:   "package-readers",
-			PublisherTeam:      "package-publishers",
+			SharedReaderTeam: "package-readers",
+			PublisherTeam:    "package-publishers",
 		},
 	}
 }

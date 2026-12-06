@@ -150,7 +150,7 @@ func (r *RegistryReconciler) ensureSharedOrganizations(
 }
 
 func (r *RegistryReconciler) sharedOrganizations(ctx context.Context) ([]string, error) {
-	organizations := map[string]struct{}{strings.ToLower(r.Config.Registry.SharedOrganization): {}}
+	organizations := make(map[string]struct{})
 	namespaces := &corev1.NamespaceList{}
 	if err := r.APIReader.List(ctx, namespaces); err != nil {
 		return nil, fmt.Errorf("Could not list namespaces to find shared package organizations: %w", err)

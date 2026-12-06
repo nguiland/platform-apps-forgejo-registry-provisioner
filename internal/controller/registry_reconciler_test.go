@@ -123,9 +123,8 @@ func TestEnsureForgejoIdentity_PlatformNamespaceUsesSharedOrganization_SkipShare
 		Config: config.Config{
 			Namespace: "forgejo-registry-provisioner",
 			Registry: config.Registry{
-				SharedOrganization: "platform",
-				SharedReaderTeam:   "package-readers",
-				PublisherTeam:      "package-publishers",
+				SharedReaderTeam: "package-readers",
+				PublisherTeam:    "package-publishers",
 			},
 		},
 	}
@@ -196,7 +195,6 @@ func TestReconcileSecrets_BootstrapDockerSecretIsMarked_AdoptSecret(t *testing.T
 		Scheme:    scheme,
 		Config: config.Config{
 			Registry: config.Registry{
-				SharedOrganization: "platform",
 				Endpoints: []config.Endpoint{
 					{ID: "external", URL: "https://forgejo.example.com"},
 					{ID: "internal", URL: "http://forgejo-http.local:3000"},
@@ -273,8 +271,7 @@ func TestReconcileSecrets_DockerSecretIsUnmarked_RejectAdoption(t *testing.T) {
 		Scheme:    scheme,
 		Config: config.Config{
 			Registry: config.Registry{
-				SharedOrganization: "platform",
-				Endpoints:          []config.Endpoint{{ID: "external", URL: "https://forgejo.example.com"}},
+				Endpoints: []config.Endpoint{{ID: "external", URL: "https://forgejo.example.com"}},
 			},
 		},
 	}
