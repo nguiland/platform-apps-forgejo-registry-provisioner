@@ -192,7 +192,12 @@ func containsFold(values []string, value string) bool {
 	return false
 }
 
-func (r *RegistryReconciler) ensurePersonalAccessToken(ctx context.Context, admin *forgejo.Client, resource *registryv1alpha1.ForgejoRegistryCredentials, identity namespaceIdentity) (string, error) {
+func (r *RegistryReconciler) ensurePersonalAccessToken(
+	ctx context.Context,
+	admin *forgejo.Client,
+	resource *registryv1alpha1.ForgejoRegistryCredentials,
+	identity namespaceIdentity,
+) (string, error) {
 	secretName := resource.Spec.CredentialsSecret.Name
 	if secretName == "" {
 		secretName = canonicalSecretName
@@ -222,7 +227,11 @@ func (r *RegistryReconciler) ensurePersonalAccessToken(ctx context.Context, admi
 	return pat, nil
 }
 
-func (r *RegistryReconciler) createOrUpdateSecret(ctx context.Context, owner *registryv1alpha1.ForgejoRegistryCredentials, desired *corev1.Secret) error {
+func (r *RegistryReconciler) createOrUpdateSecret(
+	ctx context.Context,
+	owner *registryv1alpha1.ForgejoRegistryCredentials,
+	desired *corev1.Secret,
+) error {
 	current := &corev1.Secret{}
 	key := types.NamespacedName{
 		Namespace: desired.Namespace,
@@ -318,7 +327,11 @@ func mergeLabels(current map[string]string, desired map[string]string) map[strin
 	return merged
 }
 
-func (r *RegistryReconciler) setReady(ctx context.Context, resource *registryv1alpha1.ForgejoRegistryCredentials, identity namespaceIdentity) error {
+func (r *RegistryReconciler) setReady(
+	ctx context.Context,
+	resource *registryv1alpha1.ForgejoRegistryCredentials,
+	identity namespaceIdentity,
+) error {
 	previousStatus := resource.Status
 	previousStatus.Conditions = append([]metav1.Condition(nil), resource.Status.Conditions...)
 	resource.Status.ObservedGeneration = resource.Generation
@@ -339,7 +352,12 @@ func (r *RegistryReconciler) setReady(ctx context.Context, resource *registryv1a
 	return r.Status().Update(ctx, resource)
 }
 
-func (r *RegistryReconciler) setFailure(ctx context.Context, resource *registryv1alpha1.ForgejoRegistryCredentials, reason, message string) (reconcile.Result, error) {
+func (r *RegistryReconciler) setFailure(
+	ctx context.Context,
+	resource *registryv1alpha1.ForgejoRegistryCredentials,
+	reason string,
+	message string,
+) (reconcile.Result, error) {
 	previousStatus := resource.Status
 	previousStatus.Conditions = append([]metav1.Condition(nil), resource.Status.Conditions...)
 	resource.Status.ObservedGeneration = resource.Generation

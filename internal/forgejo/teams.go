@@ -59,7 +59,14 @@ func (c *Client) ensureManagedTeam(ctx context.Context, org, name, permission, m
 	return c.createManagedTeam(ctx, org, name, permission, marker)
 }
 
-func (c *Client) reconcileManagedTeam(ctx context.Context, org, name, permission, marker string, team Team) (int64, error) {
+func (c *Client) reconcileManagedTeam(
+	ctx context.Context,
+	org string,
+	name string,
+	permission string,
+	marker string,
+	team Team,
+) (int64, error) {
 	if team.Description != marker {
 		return 0, fmt.Errorf("Forgejo team %q in organization %q is not marked as managed by this controller; refusing to adopt it", name, org)
 	}

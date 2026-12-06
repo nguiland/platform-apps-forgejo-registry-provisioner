@@ -48,7 +48,14 @@ func (c *Client) doAsUser(ctx context.Context, method, path, username string, bo
 	return err
 }
 
-func (c *Client) doAsUserWithHeaders(ctx context.Context, method, path, username string, body, result any) (http.Header, error) {
+func (c *Client) doAsUserWithHeaders(
+	ctx context.Context,
+	method string,
+	path string,
+	username string,
+	body any,
+	result any,
+) (http.Header, error) {
 	var requestBody io.Reader
 	if body != nil {
 		data, err := json.Marshal(body)

@@ -20,7 +20,12 @@ type dockerAuth struct {
 	Auth string `json:"auth"`
 }
 
-func dockerSecret(resource *registryv1alpha1.ForgejoRegistryCredentials, identity namespaceIdentity, pat string, endpoints []config.Endpoint) (*corev1.Secret, error) {
+func dockerSecret(
+	resource *registryv1alpha1.ForgejoRegistryCredentials,
+	identity namespaceIdentity,
+	pat string,
+	endpoints []config.Endpoint,
+) (*corev1.Secret, error) {
 	auths := make(map[string]dockerAuth, len(endpoints))
 	encoded := base64.StdEncoding.EncodeToString([]byte(identity.Account + ":" + pat))
 	for _, endpoint := range endpoints {

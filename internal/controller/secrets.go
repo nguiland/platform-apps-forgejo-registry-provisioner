@@ -35,7 +35,12 @@ func (r *RegistryReconciler) reconcileSecrets(
 	return r.cleanupObsoleteSecrets(ctx, resource, desiredSecretNames(resource))
 }
 
-func (r *RegistryReconciler) reconcileCanonicalCredentialsSecret(ctx context.Context, resource *registryv1alpha1.ForgejoRegistryCredentials, identity namespaceIdentity, pat string) error {
+func (r *RegistryReconciler) reconcileCanonicalCredentialsSecret(
+	ctx context.Context,
+	resource *registryv1alpha1.ForgejoRegistryCredentials,
+	identity namespaceIdentity,
+	pat string,
+) error {
 	canonicalName := resource.Spec.CredentialsSecret.Name
 	if canonicalName == "" {
 		canonicalName = canonicalSecretName
@@ -58,7 +63,12 @@ func (r *RegistryReconciler) reconcileCanonicalCredentialsSecret(ctx context.Con
 	return nil
 }
 
-func (r *RegistryReconciler) reconcileDockerSecret(ctx context.Context, resource *registryv1alpha1.ForgejoRegistryCredentials, identity namespaceIdentity, pat string) error {
+func (r *RegistryReconciler) reconcileDockerSecret(
+	ctx context.Context,
+	resource *registryv1alpha1.ForgejoRegistryCredentials,
+	identity namespaceIdentity,
+	pat string,
+) error {
 	if resource.OutputEnabled(resource.Spec.Outputs.Docker.Enabled) {
 		secret, err := dockerSecret(resource, identity, pat, r.Config.Registry.Endpoints)
 		if err != nil {
@@ -74,7 +84,13 @@ func (r *RegistryReconciler) reconcileDockerSecret(ctx context.Context, resource
 	return nil
 }
 
-func (r *RegistryReconciler) reconcileMavenSecret(ctx context.Context, resource *registryv1alpha1.ForgejoRegistryCredentials, identity namespaceIdentity, pat string, sharedOrganizations []string) error {
+func (r *RegistryReconciler) reconcileMavenSecret(
+	ctx context.Context,
+	resource *registryv1alpha1.ForgejoRegistryCredentials,
+	identity namespaceIdentity,
+	pat string,
+	sharedOrganizations []string,
+) error {
 	if resource.OutputEnabled(resource.Spec.Outputs.Maven.Enabled) {
 		secret, err := mavenSecret(resource, identity, pat, r.Config, sharedOrganizations)
 		if err != nil {
@@ -90,7 +106,13 @@ func (r *RegistryReconciler) reconcileMavenSecret(ctx context.Context, resource 
 	return nil
 }
 
-func (r *RegistryReconciler) reconcileNPMSecret(ctx context.Context, resource *registryv1alpha1.ForgejoRegistryCredentials, identity namespaceIdentity, pat string, sharedOrganizations []string) error {
+func (r *RegistryReconciler) reconcileNPMSecret(
+	ctx context.Context,
+	resource *registryv1alpha1.ForgejoRegistryCredentials,
+	identity namespaceIdentity,
+	pat string,
+	sharedOrganizations []string,
+) error {
 	if resource.OutputEnabled(resource.Spec.Outputs.NPM.Enabled) {
 		secret, err := npmSecret(resource, identity, pat, r.Config.Registry.Endpoints, sharedOrganizations)
 		if err != nil {
@@ -136,7 +158,11 @@ func desiredSecretNames(resource *registryv1alpha1.ForgejoRegistryCredentials) m
 	return desiredNames
 }
 
-func (r *RegistryReconciler) cleanupObsoleteSecrets(ctx context.Context, owner *registryv1alpha1.ForgejoRegistryCredentials, desiredNames map[string]struct{}) error {
+func (r *RegistryReconciler) cleanupObsoleteSecrets(
+	ctx context.Context,
+	owner *registryv1alpha1.ForgejoRegistryCredentials,
+	desiredNames map[string]struct{},
+) error {
 	secrets := &corev1.SecretList{}
 	if err := r.APIReader.List(ctx, secrets, client.InNamespace(owner.Namespace)); err != nil {
 		return fmt.Errorf("Could not list namespace Secrets for output cleanup: %w", err)
@@ -156,7 +182,12 @@ func (r *RegistryReconciler) cleanupObsoleteSecrets(ctx context.Context, owner *
 	return nil
 }
 
-func (r *RegistryReconciler) deleteOwnedOutput(ctx context.Context, owner *registryv1alpha1.ForgejoRegistryCredentials, configured, fallback string) error {
+func (r *RegistryReconciler) deleteOwnedOutput(
+	ctx context.Context,
+	owner *registryv1alpha1.ForgejoRegistryCredentials,
+	configured string,
+	fallback string,
+) error {
 	name := configured
 	if name == "" {
 		name = fallback
