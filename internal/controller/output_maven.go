@@ -67,6 +67,7 @@ func mavenSecret(
 	}
 	settings := mavenSettings{XMLNS: "http://maven.apache.org/SETTINGS/1.2.0"}
 	profile := mavenProfile{ID: "forgejo-registry"}
+	seenRepositoryURLs := make(map[string]struct{})
 	for _, endpoint := range cfg.Registry.Endpoints {
 		base := strings.TrimRight(endpoint.URL, "/")
 		tenantID := serverID + "-" + endpoint.ID
@@ -81,9 +82,14 @@ func mavenSecret(
 			owners = append(owners, struct{ name, id string }{sharedOrganization, sharedID})
 		}
 		for _, owner := range owners {
+			repositoryURL := fmt.Sprintf("%s/api/packages/%s/maven", base, owner.name)
+			if _, exists := seenRepositoryURLs[repositoryURL]; exists {
+				continue
+			}
+			seenRepositoryURLs[repositoryURL] = struct{}{}
 			repository := mavenRepository{
 				ID:        owner.id,
-				URL:       fmt.Sprintf("%s/api/packages/%s/maven", base, owner.name),
+				URL:       repositoryURL,
 				Releases:  mavenPolicy{Enabled: true},
 				Snapshots: mavenPolicy{Enabled: true},
 			}

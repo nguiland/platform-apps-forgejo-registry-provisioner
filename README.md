@@ -66,7 +66,7 @@ Supported annotations are `registry.nguiland.org/output.docker`, `registry.nguil
 
 `registry.nguiland.org/shared-organization` also accepts `"true"` or `"false"`. Set it to `"true"` on a tenant namespace to make that namespace's Forgejo organization readable by all tenant bots. The controller refreshes other tenants' memberships and generated Maven/npm settings when namespace annotations change. The configured `registry.sharedOrganization` remains shared for compatibility and is included alongside any opted-in organizations.
 
-Endpoint URLs must be HTTP(S) origins with no path, query, or fragment. All endpoints must address the same Forgejo instance. IDs must be unique and are used in Maven server/repository IDs.
+Endpoint URLs must be HTTP(S) origins with no path, query, or fragment, and all endpoints must address the same Forgejo instance. Endpoint IDs must be unique and are used in Maven server/repository IDs; different IDs may point to the same URL. Docker and npm outputs collapse repeated authentication targets. Maven retains endpoint-specific server IDs for publishing, while emitting each repository URL only once.
 
 ## Generated Secrets
 

@@ -19,6 +19,7 @@ func npmSecret(
 	sharedOrganizations []string,
 ) (*corev1.Secret, error) {
 	var lines []string
+	seenLines := make(map[string]struct{})
 	for _, endpoint := range endpoints {
 		parsed, _ := url.Parse(endpoint.URL)
 		host := strings.ToLower(parsed.Host)
@@ -30,7 +31,12 @@ func npmSecret(
 			owners = append(owners, owner)
 		}
 		for _, owner := range owners {
-			lines = append(lines, fmt.Sprintf("//%s/api/packages/%s/npm/:_authToken=%s", host, owner, pat))
+			line := fmt.Sprintf("//%s/api/packages/%s/npm/:_authToken=%s", host, owner, pat)
+			if _, exists := seenLines[line]; exists {
+				continue
+			}
+			seenLines[line] = struct{}{}
+			lines = append(lines, line)
 		}
 	}
 	name := resource.Spec.Outputs.NPM.SecretName

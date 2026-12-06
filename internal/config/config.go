@@ -223,10 +223,9 @@ func validateTeamName(field, name string) error {
 
 func validateEndpoints(endpoints []Endpoint) error {
 	ids := make(map[string]struct{}, len(endpoints))
-	hosts := make(map[string]struct{}, len(endpoints))
 
 	for _, endpoint := range endpoints {
-		if err := validateEndpoint(endpoint, ids, hosts); err != nil {
+		if err := validateEndpoint(endpoint, ids); err != nil {
 			return err
 		}
 	}
@@ -234,11 +233,7 @@ func validateEndpoints(endpoints []Endpoint) error {
 	return nil
 }
 
-func validateEndpoint(
-	endpoint Endpoint,
-	ids map[string]struct{},
-	hosts map[string]struct{},
-) error {
+func validateEndpoint(endpoint Endpoint, ids map[string]struct{}) error {
 	if err := validateRequiredString("registry endpoint ID", endpoint.ID); err != nil {
 		return err
 	}
@@ -253,14 +248,6 @@ func validateEndpoint(
 	if err := validateOrigin(endpoint.URL); err != nil {
 		return fmt.Errorf("Registry endpoint %q: %w", endpoint.ID, err)
 	}
-
-	u, _ := url.Parse(strings.TrimSpace(endpoint.URL))
-	host := strings.ToLower(u.Host)
-
-	if _, exists := hosts[host]; exists {
-		return fmt.Errorf("Registry endpoints must have unique host:port values; duplicate %q", host)
-	}
-	hosts[host] = struct{}{}
 
 	return nil
 }
