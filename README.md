@@ -26,7 +26,6 @@ forgejo:
   apiURL: http://forgejo-http.local:3000
   administratorCredentialsSecret:
     name: forgejo-admin
-    namespace: local
 
 namespace:
   tenantKey: capsule.clastix.io/tenant
@@ -40,6 +39,10 @@ registry:
   sharedReaderTeam: package-readers
   publisherTeam: package-publishers
 ```
+
+If `administratorCredentialsSecret.namespace` is omitted, the Secret is read
+from the namespace where the controller runs. Set it explicitly only when the
+Secret is in another namespace.
 
 Controller intervals use Go duration syntax. Both default to the values shown above when omitted and must be greater than zero. Updating them requires restarting the controller.
 

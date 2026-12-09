@@ -106,6 +106,9 @@ func Parse(args []string) (Config, error) {
 	if err := yaml.UnmarshalStrict(data, &cfg); err != nil {
 		return Config{}, fmt.Errorf("Could not decode configuration file %q: %w", cfg.ConfigFile, err)
 	}
+	if strings.TrimSpace(cfg.Forgejo.AdministratorCredentialsSecret.Namespace) == "" {
+		cfg.Forgejo.AdministratorCredentialsSecret.Namespace = cfg.Namespace
+	}
 	if strings.TrimSpace(cfg.NamespaceConfig.TenantKey) == "" {
 		cfg.NamespaceConfig.TenantKey = tenantKey
 	}

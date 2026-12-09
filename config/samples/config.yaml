@@ -5,7 +5,6 @@ forgejo:
   apiURL: http://forgejo-http.local:3000
   administratorCredentialsSecret:
     name: forgejo-admin
-    namespace: local
 namespace:
   tenantKey: capsule.clastix.io/tenant
 registry:
