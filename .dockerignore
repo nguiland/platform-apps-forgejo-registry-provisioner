@@ -1,3 +1,35 @@
+# Version control and editors
+**/.git
+**/.idea
+**/.vscode
+**/*.swp
+**/*.swo
+**/*~
+
+# Build and test artifacts
 bin/
-.git/
-*.zip
+build/
+coverage/
+dist/
+**/*.exe
+**/*.dll
+**/*.so
+**/*.dylib
+**/*.test
+**/*.out
+
+# Repository configuration and automation
+.github/
+
+# Docker files
+**/Dockerfile
+**/Dockerfile.cross
+**/.dockerignore
+
+# Local configuration and operating system files
+**/go.work
+**/.DS_Store
+**/Thumbs.db
+
+# Go tooling/cache
+vendor/
