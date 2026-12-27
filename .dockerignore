@@ -1,4 +1,5 @@
 # Version control and editors
+.git
 **/.git
 **/.idea
 **/.vscode
