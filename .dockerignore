@@ -21,6 +21,13 @@ dist/
 # Repository configuration and automation
 .github/
 
+# Kubernetes deployment manifests and samples
+config/
+
+# Project documentation and metadata
+README.md
+PROJECT
+
 # Docker files
 Dockerfile
 Dockerfile.cross
