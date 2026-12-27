@@ -1,8 +1,7 @@
 # Version control and editors
 .git
-**/.git
-**/.idea
-**/.vscode
+.idea
+.vscode
 **/*.swp
 **/*.swo
 **/*~
@@ -23,12 +22,13 @@ dist/
 .github/
 
 # Docker files
-**/Dockerfile
-**/Dockerfile.cross
-**/.dockerignore
+Dockerfile
+Dockerfile.cross
+.dockerignore
 
 # Local configuration and operating system files
-**/go.work
+go.work
+.DS_Store
 **/.DS_Store
 **/Thumbs.db
 
